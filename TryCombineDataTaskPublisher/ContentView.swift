@@ -8,14 +8,21 @@
 import SwiftUI
 
 struct ContentView: View {
+    @State private var userVM = UserViewModel()
+    
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        List(userVM.users) { user in
+            VStack(alignment: .leading) {
+                Text(user.name)
+                Text(user.email)
+            }
         }
-        .padding()
+        .alert(item: $userVM.errorForAlert, content: { error in
+            Alert(title: Text(error.title), message: Text(error.message))
+        })
+        .onAppear {
+            userVM.fetch()
+        }
     }
 }
 
